@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Age Calculator</title>
+<style>
+body{
+background:#7cb4b6;font-family:Arial;
+display:flex;justify-content:center;align-items:center;height:100vh;}
+.box{
+width:250px;border:2px solid black;border-radius:10px;
+padding:20px;text-align:center;background:#7cb4b6;}
+h2{border-bottom:2px solid black;padding-bottom:5px;}
+input{margin:10px;}
+.list{text-align:left;margin-left:20px;font-weight:bold;line-height:22px;}
+button{
+padding:8px 18px;border:none;border-radius:4px;
+color:white;font-weight:bold;cursor:pointer;}
+.cal{background:red;}
+.res{background:lightcoral;}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>Age Calculator</h2>
+
+<b>Enter Your Birthdate :</b><br>
+
+<input type="date" id="dob"><br>
+
+<div class="list">
+Years : <span id="y"></span><br>
+Months : <span id="m"></span><br>
+Days : <span id="d"></span><br>
+Hours : <span id="h"></span><br>
+Minutes : <span id="min"></span><br>
+Seconds : <span id="s"></span>
+</div><br>
+
+<button class="cal" onclick="age()">Calculate</button>
+<button class="res" onclick="location.reload()">Reset</button>
+</div>
+
+<script>
+function age(){
+let b=new Date(document.getElementById("dob").value);
+let t=new Date();
+let diff=t-b;
+document.getElementById("y").innerHTML=t.getFullYear()-b.getFullYear();
+document.getElementById("m").innerHTML=t.getMonth()-b.getMonth();
+document.getElementById("d").innerHTML=Math.floor(diff/86400000);
+document.getElementById("h").innerHTML=Math.floor(diff/3600000);
+document.getElementById("min").innerHTML=Math.floor(diff/60000);
+document.getElementById("s").innerHTML=Math.floor(diff/1000);
+}
+</script>
+
+</body>
+</html>

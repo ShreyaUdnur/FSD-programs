@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Age calculator</title>
+    <style>
+        *{
+        box-sizing: border-box}
+        body{
+            margin: 0;
+            font-family: system-UI,sans-serif;
+            color: black;
+            display: grid;
+            place-items: center;}
+        h1{
+            text-align: center;}
+            .container{
+            background-image: radial-gradient(
+            circle 369px at 29% 12.9%);
+            rgba(247,234,163,1)0%
+            rgba(236,180,238,0.56)46.4%
+            rgba(163,203,247,1)100.7%
+            padding: 20px;
+            border-radius: 10px;
+            margin: 0-20px;
+            width: 400px;
+            box-shadow: 5px,15px,30px rgha(128,128,128,0,384);
+            }
+    </style>
+</head>
+<body>
+    <h1>Age calculator</h1>
+    <main class="container">
+    <div class="input">
+        <label for="birth date">Enter your birthdate: </label>
+        <input type="date" id="birthdate"/>
+    </div>
+    <u1>
+        <li><span id="years"></span>years</li>
+        <li><span id="months"></span>months</li>
+        <li><span id="days"></span>days</li>
+        <li><span id="hours"></span>hours</li>
+        <li><span id="minutes"></span>minutes</li>
+        <li><span id="seconds"></span>seconds</li>
+    </u1>
+        <div class="bth">
+        <button onclick="calculate()">calculator</button>
+        <button onclick="reset()">Reset</button>
+        </div>
+    </main>
+</body>
+    <script>
+        function calculate() {
+            setInterval(() => {
+            let birthdate=new Date(document.getElementById('birthdate'.value));
+            let now = new Date();
+            label;
+                font-size:larger;
+                font-weight:500;
+                margin-right:9px;
+            input{
+                border:none;
+                padding:10px;
+                font-size:large;
+                outline:none;
+                border-radius:10px;}
+                .bth{
+                    width:90%;
+                    margin:auto;
+                    display:flex;
+                    justify-content:space-between;
+                    gap:30px;
+                    margin-top:30px;}
+                button{
+                        width:50%;
+                        padding:10px;
+                        font-size:medium;
+                        font-weight:bold;}
+                        span{
+                            font-weight:bold;
+                        }
+                        ul{
+                            font-size:larger;}
+                            li:marker{
+                                color:grey;
+                            }
+                            let ageInms=now.getTime()-birthdate.getTime();
+                            let ageIns=ageInms/1000;
+                            let ageInmins=ageInMins/60;
+                            let ageInDays=ageInHrs/24;
+                            let ageInMonths=ageInDays/30.4375;
+                            let ageInYears=ageInMonths/12;
+                            document.querySelector('#years').innerHTML=math.floor(ageInYears);
+                            document.querySelector('#months').innerHTML=math.floor(ageInMonths%12);
+                            document.querySelector('#days').innerHTML=math.floor(ageInDays%30.4375);
+                            document.querySelector('#Hours').innerHTML=math.floor(ageInHrs%20);
+                            document.querySelector('#Minutes').innerHTML=math.floor(ageInMins%60);
+                            document.querySelector('#seconds').innerHTML=math.floor(ageInS%60);
+                            document.querySelector('#seconds').style.border Bottom=1px grey solid;
+        },1000);
+    }
+    function reset(){
+        Window.location.reload();
+    }
+    </script>
+</html>

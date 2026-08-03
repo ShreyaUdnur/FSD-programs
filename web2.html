@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digi - Next-Gen Workspace & Creative Ecosystem</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons for modern UI elements -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #e0e7ff;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --border: #e2e8f0;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.08), 0 8px 10px -6px rgba(99, 102, 241, 0.08);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Navigation Bar */
+        header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.75rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            -webkit-text-fill-color: var(--primary);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--gray);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%) !important;
+            color: white !important;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+        }
+
+        .nav-btn:hover {
+            opacity: 0.95;
+            transform: translateY(-1px);
+        }
+
+        /* Page Management Engine */
+        .page {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Reusable UI Components */
+        .container {
+            padding: 60px 8%;
+            max-width: 1300px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: 2.75rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 14px 30px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px -5px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--border);
+            color: var(--dark);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--border);
+            color: var(--dark);
+        }
+
+        /* 1. Landing / Home Page */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 60px;
+            padding: 80px 8%;
+            background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.08), transparent 50%),
+                        radial-gradient(circle at bottom left, rgba(6, 182, 212, 0.08), transparent 50%);
+            flex: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.75rem;
+            font-weight: 800;
+            line-height: 1.15;
+            color: var(--dark);
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            color: var(--gray);
+            margin-bottom: 35px;
+            line-height: 1.7;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 15px;
+        }
+
+        .hero-visual {
+            background: linear-gradient(145deg, #ffffff, #f1f5f9);
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .hero-card-preview {
+            background: var(--dark);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 15px;
+        }
+
+        .hero-card-preview h4 {
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+        }
+
+        .hero-card-preview p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .metric-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .metric-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .metric-box h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .metric-box span {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* 2. Features / Explore Page */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-light);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* 3. Pricing / Plans Page */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .pricing-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pricing-card.popular {
+            border: 2px solid var(--primary);
+            transform: scale(1.03);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            right: 30px;
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin: 20px 0;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: var(--gray);
+            font-weight: 400;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 20px 0 30px 0;
+            flex: 1;
+        }
+
+        .pricing-features li {
+            padding: 10px 0;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+
+        .pricing-features li i {
+            color: var(--success);
+        }
+
+        /* 4. Authentication / Sign In Page */
+        .auth-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex: 1;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+
+        .auth-card {
+            background: white;
+            padding: 50px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 460px;
+            border: 1px solid var(--border);
+        }
+
+        .auth-card h2 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .auth-card p {
+            color: var(--gray);
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+            background: var(--light);
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px var(--primary-light);
+        }
+
+        .auth-card .btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .auth-switch a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* 5. Post-Sign-In / Dashboard Page */
+        .dashboard-header {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border);
+        }
+
+        .dashboard-header h2 {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .dashboard-header p {
+            color: var(--gray);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-info h4 {
+            color: var(--gray);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .stat-info h2 {
+            color: var(--dark);
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .workspace-panel {
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .workspace-panel h3 {
+            font-size: 1.35rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .activity-list {
+            list-style: none;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-details {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .activity-details i {
+            color: var(--success);
+            font-size: 1.25rem;
+        }
+
+        .activity-details h5 {
+            color: var(--dark);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .activity-details span {
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        .status-badge {
+            background: #dcfce7;
+            color: #166534;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: #94a3b8;
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9rem;
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 968px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 50px 5%;
+                gap: 40px;
+            }
+            .hero-cta {
+                justify-content: center;
+            }
+            .hero-content h1 {
+                font-size: 2.75rem;
+            }
+            header {
+                padding: 15px 5%;
+            }
+            nav a:not(.nav-btn) {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Interactive Navbar -->
+    <header>
+        <div class="logo" onclick="switchPage('home')">
+            <i class="fa-solid fa-cube"></i> Digi
+        </div>
+        <nav id="main-nav">
+            <a id="nav-home" class="active" onclick="switchPage('home')">Home</a>
+            <a id="nav-features" onclick="switchPage('features')">Features</a>
+            <a id="nav-pricing" onclick="switchPage('pricing')">Pricing</a>
+            <a id="nav-login" class="nav-btn" onclick="switchPage('login')">Sign In</a>
+        </nav>
+    </header>
+
+    <!-- PAGE 1: Home / Landing Page -->
+    <div id="page-home" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <span class="badge"><i class="fa-solid fa-sparkles"></i> Welcome to the Future</span>
+                <h1>Scale Your Digital Empire with <span>Digi</span></h1>
+                <p>The ultimate workspace platform built for high-performing modern teams, remote innovators, and creative leaders looking for frictionless deployment.</p>
+                <div class="hero-cta">
+                    <button class="btn" onclick="switchPage('features')">Explore Platform <i class="fa-solid fa-arrow-right"></i></button>
+                    <button class="btn btn-outline" onclick="switchPage('login')">Sign In Account</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card-preview">
+                    <h4>Live Global Engine</h4>
+                    <p>Processing millions of secure nodes instantly.</p>
+                </div>
+                <div class="metric-row">
+                    <div class="metric-box">
+                        <h3>99.9%</h3>
+                        <span>Uptime Status</span>
+                    </div>
+                    <div class="metric-box">
+                        <h3>4.9★</h3>
+                        <span>User Rating</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PAGE 2: Features Page -->
+    <div id="page-features" class="page">
+        <div class="container">
+            <span class="badge">Platform Features</span>
+            <h2 class="section-title">Built for Speed and Scale</h2>
+            <p class="section-subtitle">Everything you need to optimize operations, secure pipelines, and accelerate output.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>Lightning Architecture</h3>
+                    <p>Optimized core infrastructure delivering blazing fast response speeds and optimal operational flow.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>Enterprise Security</h3>
+                    <p>Bank-grade encryption protocols and automatic safety backups safeguarding every workflow node.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3>Advanced Metrics</h3>
+                    <p>Real-time analytics tracking system loads, user traffic patterns, and efficiency scores natively.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 3: Pricing Page -->
+    <div id="page-pricing" class="page">
+        <div class="container">
+            <span class="badge">Flexible Pricing</span>
+            <h2 class="section-title">Transparent Plans for Everyone</h2>
+            <p class="section-subtitle">Choose the subscription plan that scales dynamically with your workload.</p>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Starter</h3>
+                    <p>Ideal for personal portfolios and trial projects.</p>
+                    <div class="price">$0 <span>/ month</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> Single Workspace</li>
+                        <li><i class="fa-solid fa-check"></i> Standard Cloud Sync</li>
+                        <li><i class="fa-solid fa-check"></i> Community Support</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="switchPage('login')">Get Started Free</button>
+                </div>
+
+                <div class="pricing-card popular">
+                    <div class="popular-badge">Most Popular</div>
+                    <h3>Professional</h3>
+                    <p>Designed for scaling teams and active businesses.</p>
+                    <div class="price">$29 <span>/ month</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> Unlimited Workspaces</li>
+                        <li><i class="fa-solid fa-check"></i> Real-time Smart Analytics</li>
+                        <li><i class="fa-solid fa-check"></i> Priority 24/7 Support</li>
+                    </ul>
+                    <button class="btn" onclick="switchPage('login')">Start Pro Trial</button>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <p>Ultimate security and resource allocations.</p>
+                    <div class="price">$99 <span>/ month</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> Dedicated Cloud Servers</li>
+                        <li><i class="fa-solid fa-check"></i> Custom API Integrations</li>
+                        <li><i class="fa-solid fa-check"></i> Dedicated Account Rep</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="switchPage('login')">Contact Sales</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 4: Sign In / Authentication Page -->
+    <div id="page-login" class="page">
+        <div class="auth-wrapper">
+            <div class="auth-card">
+                <h2>Welcome Back</h2>
+                <p>Sign in to access your Digi workspace dashboard.</p>
+                <form onsubmit="handleSignIn(event)">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" id="signin-email" placeholder="name@example.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="signin-password" placeholder="••••••••" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Sign In <i class="fa-solid fa-arrow-right-to-bracket"></i></button>
+                </form>
+                <div class="auth-switch">
+                    Don't have an account? <a onclick="alert('Demo account mode: Enter any email and password to sign in successfully!')">Sign up for free</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 5: Dashboard / Post-Sign-In Page -->
+    <div id="page-dashboard" class="page">
+        <div class="container">
+            <div class="dashboard-header">
+                <div>
+                    <h2 id="user-greeting">Welcome back, Innovator!</h2>
+                    <p>Here is a real-time status summary of your active cloud pipelines.</p>
+                </div>
+                <button class="btn btn-outline" style="border-color: #ef4444; color: #ef4444;" onclick="handleSignOut()">
+                    <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-folder-open"></i></div>
+                    <div class="stat-info">
+                        <h4>Active Workspaces</h4>
+                        <h2>08</h2>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                    <div class="stat-info">
+                        <h4>Cloud Usage</h4>
+                        <h2>42.4 GB</h2>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-shield-check"></i></div>
+                    <div class="stat-info">
+                        <h4>Security Index</h4>
+                        <h2>100%</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="workspace-panel">
+                <h3>Recent System Activity</h3>
+                <ul class="activity-list">
+                    <li class="activity-item">
+                        <div class="activity-details">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <div>
+                                <h5>Production deployment completed successfully</h5>
+                                <span>Core server node #4 synced globally</span>
+                            </div>
+                        </div>
+                        <span class="status-badge">Completed</span>
+                    </li>
+                    <li class="activity-item">
+                        <div class="activity-details">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <div>
+                                <h5>SSL Security Certificate renewed</h5>
+                                <span>Automated verification protocol passed</span>
+                            </div>
+                        </div>
+                        <span class="status-badge">Secured</span>
+                    </li>
+                    <li class="activity-item">
+                        <div class="activity-details">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <div>
+                                <h5>Database optimization query sequence</h5>
+                                <span>Performance efficiency improved by 14%</span>
+                            </div>
+                        </div>
+                        <span class="status-badge">Optimized</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Digi Ecosystem. All rights reserved. Designed for optimal digital growth.</p>
+    </footer>
+
+    <!-- Interactive JavaScript Engine -->
+    <script>
+        function switchPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Remove active states from nav links
+            const navLinks = document.querySelectorAll('#main-nav a');
+            navLinks.forEach(link => link.classList.remove('active'));
+
+            // Show selected page
+            document.getElementById('page-' + pageId).classList.add('active');
+
+            // Highlight corresponding nav link if applicable
+            const activeNav = document.getElementById('nav-' + pageId);
+            if (activeNav) {
+                activeNav.classList.add('active');
+            }
+
+            // Smooth scroll back to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleSignIn(event) {
+            event.preventDefault();
+            const emailInput = document.getElementById('signin-email').value;
+            const username = emailInput.split('@')[0];
+            
+            // Personalize greeting
+            const formattedName = username.charAt(0).toUpperCase() + username.slice(1);
+            document.getElementById('user-greeting').innerText = `Welcome back, ${formattedName}!`;
+
+            // Hide the sign-in button from the top navbar to keep context clean post-login
+            document.getElementById('nav-login').style.display = 'none';
+
+            // Transition smoothly to dashboard page
+            switchPage('dashboard');
+        }
+
+        function handleSignOut() {
+            // Restore sign-in button on navbar
+            document.getElementById('nav-login').style.display = 'inline-block';
+            // Reset input forms
+            document.getElementById('signin-email').value = '';
+            document.getElementById('signin-password').value = '';
+            // Return to landing page
+            switchPage('home');
+        }
+    </script>
+
+</body>
+</html>

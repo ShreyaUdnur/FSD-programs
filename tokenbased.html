@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"content="width=device-width,initial-scale=1.0">
+    <title>OTP Generator</title>
+</head>
+<body>
+    <style>//css code
+        body{
+            font-family: Arial,Helvetica,sans-serif;
+            text-align:center;
+            padding-top:50px;
+        }
+        button{
+            padding:10px 20px;
+            font-size:16px;
+            cursor:pointer;
+        }
+        /* otp display{
+            font-size:24px;
+            margin-top:20px;
+        }*/
+    </style>
+   
+    <h2>OTP Generator</h2>
+    <button onclick="generateOTP()">Generate OTP</button>
+    <div id="otp_display"></div>
+      <script>
+        function generateOTP (){
+            const digits ='0123456789';
+            let OTP =" ";
+            for (let i=0; i < 6; i++){
+                OTP +=digits [Math.floor(Math.random()*digits.length)];
+            }
+            document.getElementById("otp_display").innerHTML =
+                `Generated OTP: <strong>${OTP}</strong>`;
+        }
+    </script>
+</body>
+</html>

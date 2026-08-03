@@ -1,0 +1,56 @@
+<html>
+    <head>
+        <title>Arithmatic Operation</title>
+    </head>
+    <script type="text/javascript">
+        var n1,n2,r;
+        function add()
+        {
+            n1=document.myform.n1.value;
+            n2=document.myform.n2.value;
+            n1=parseFloat(n1);
+            n2=parseFloat(n2);
+            r=n1+n2;
+            document.myform.result}
+            function sub(){
+                n1=document.myform.n1.value;
+                n2=document.myform.n2.value;
+                n1=parseFloat(n1);
+                n2=parseFloat(n2);
+                r=n1-n2;
+                document.myform.result.value=r;}
+                function mul(){
+                    n1=document.myform.n1.value;
+                    n2=document.myform.n2.value;
+                    n1=parseFloat(n1);
+                    n2=parseFloat(n2);
+                    r=n1*n2;
+                    document.myform.result.value=r;}
+                    function div(){
+                        n1=document.myform.n1.value;
+                        n2=document.myform.n2.value;
+                        n1=parseFloat(n1);
+                        n2=parseFloat(n2);
+                        r=n1/n2
+                        document.myform.result.value=r;}
+        </script>
+            <body bg color="yellow">
+            <form name="my form">
+            <center>
+            <h2><font color="darkpink">Arithmatic operation</font></h2>
+            <hr color="skyblue">
+            Number1:<input type="text"name="n1" value=""<br>
+            <br>
+            Number2:<input type="text"name="n2" value=""<br>
+            <br>
+            result is:<input type="text"name="result" value=""<br>
+            <br>
+            <input type:"button"value="Addition"onclick="Add()">
+            <input type:"button"value="Substraction"onclick="Sub()">
+            <input type:"button"value="Multiplication"onclick="Mul()">
+            <input type:"button"value="Division"onclick="Div()">
+            <input type:"reset"value="clear">
+            </center>
+        </form>
+        </body>
+</html>
